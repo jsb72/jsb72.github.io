@@ -1,0 +1,236 @@
+<html lang="fr">
+<head>
+
+
+    <title>👁⃤ black hole</title>
+</head>
+<style>
+    body{
+        background-color: black;
+        margin: auto;
+        padding:auto;
+        text-align: center;
+        background-image: url(1.jpg);
+        background-position-y: center;
+        background-position-x: center;
+        background-repeat: no-repeat;
+        margin:0;
+        padding:0;
+    }
+    iframe{
+        position: absolute;
+        bottom: 0;
+        left:0;
+        margin:0;
+        padding:0;
+    }
+    div{
+        
+        margin:0;
+        padding:0;
+    }
+</style>
+<body>
+
+   
+   
+   
+   
+   <div style="margin-top: 5em;"><a style="color: white;font-weight: bolder;text-decoration: none;" href="../../shell.html">RELOAD ⟳</a></div>
+   
+   <img id="viseur" style="display:none;position: absolute;top:0;left:0;" src="viseur.png" alt="viseur">
+   
+   
+   
+   <div><p id="para" style="color:red"></p></div>
+
+
+
+  <p id="gg" style="color:red;display:none;position: absolute;top:0;left:0;margin:0;padding:0;"><a href="https://youtu.be/SCjkrtBxmL0?si=fN8IV9Ch3gBc-r1U" style="color:red;text-decoration: none;">ʚʃɞ⁰</a></p>
+
+   
+
+
+<div><p style="color:red">Enfin tu m'as trouvé. J'ai longtemps attendu que tu me découvres et que tu m'écoutes.<br>J'imagine déjà le ravissement mystique que tu dois éprouver. Tenir entre ses doigts...<br>Tu dois te sentir comme Thomas dans Matrix à qui on apprend que tout ϛa est bien réel.</p></div>
+   
+   <script>
+
+const gg = document.getElementById("gg");
+
+
+
+
+var urlcourante = document.location.href; 
+var last_char = urlcourante.substr(urlcourante.length-5, urlcourante.length-1);
+
+var trust=true;
+
+if(last_char=="trust"){trust=true;}
+
+
+
+const viseur = document.getElementById("viseur");
+
+
+window.onload = (event) => {
+  console.log("La page est complètement chargée");
+
+
+
+
+    let height = window.innerHeight
+    let width = window.innerWidth;
+
+    let posT = (height/2)-360;
+    let posL = (width/2)-640;
+
+    viseur.style.top=posT+"px";
+    viseur.style.left=posL+"px";
+
+
+    gg.style.top=((height/2)-12)+"px";
+    gg.style.left=((width/2)-9)+"px";
+
+
+};
+
+
+
+
+
+
+var fin = false;
+
+var foundx = false;
+var foundy = false;
+var foundz = false;
+var foundw = false;
+
+const para = document.getElementById("para");
+
+
+
+
+function tourne_et_retourne(){
+
+
+
+
+
+
+
+    let x = Math.floor(Math.random() * 333);
+    let y = Math.floor(Math.random() * 333);
+    let z = Math.floor(Math.random() * 333);
+    let w = Math.floor(Math.random() * 333);
+
+    
+
+    if(!foundx){
+        if(x==127){
+            foundx=true;
+        }
+    }
+    else{
+        x=127;
+    }
+
+    if(!foundy){
+        if(y==0){
+            foundy=true;
+        }
+    }
+    else{
+        y=0;
+    }
+
+    if(!foundz){
+        if(z==0){
+            foundz=true;
+        }
+    }
+    else{
+        z=0;
+    }
+
+    if(!foundw){
+        if(w==1){
+            foundw=true;
+        }
+    }
+    else{
+        w=1;
+    }
+
+    para.innerHTML="("+x+", "+y+", "+z+", "+w+")";
+
+
+    if(foundx && foundy && foundz && foundw && trust){
+        gg.style.display="block";
+        fin = true;
+    }
+
+
+    let cpt_bis = Math.floor(Math.random() * 29);
+
+    cpt_bis++;
+
+    document.body.style.backgroundImage = "url('0_"+cpt_bis+"p.png')";
+    //document.body.style.backgroundSize="50% 50%";
+
+    /*if(cpt_bis==5 || cpt_bis==20){
+        viseur.style.display="none";
+    }
+    else{
+        viseur.style.display="inline-block";
+    }*/
+    //viseur.style.display="none";
+
+    let timing = Math.floor(Math.random() * 277);
+
+    if(fin){
+        document.body.style.backgroundImage = "url('0_29p.png')";
+    }
+    else{
+        setTimeout(tourne_et_retourne,timing);
+    }
+
+    
+}
+
+tourne_et_retourne();
+
+
+/*
+document.onclick = function(){
+    para.innerHTML=Math.floor(Math.random() * 277)+" "+Math.floor(Math.random() * 277)+" "+Math.floor(Math.random() * 277)+" "+Math.floor(Math.random() * 277);
+};
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
