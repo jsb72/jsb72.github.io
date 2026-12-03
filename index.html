@@ -10,26 +10,6 @@
             padding: 0;
             background-color: black;
         }
-        #deus-ex-medicina {
-            margin: 0;
-            padding: 0;
-            background-color: black;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-
-            background-image: url(dxm_fin2.jpg);
-            background-size:contain;
-            background-position: center;
-        }
-
-        #countdown { position: relative; z-index: 2; color: #fff; text-align: center; background: rgba(0,0,0,0.0); padding: 0px; border-radius: 0px; font-family: monospace; }
-        #countdown-text { font-size: clamp(18px, 6vw, 64px); font-weight: 700; letter-spacing: 0.02em;text-shadow: 0 0 4px rgba(0,0,0,1); }
-        #countdown-text small { display: block; font-size: clamp(12px, 2.2vw, 18px); opacity: 0.9; margin-top: 8px; }
-        
-        .swap-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: url(dxm_fin2bis.jpg); background-size: contain; background-position: center; opacity: 0; transition: opacity 220ms ease-in-out; }
 
         #code {
             margin: 0;
@@ -43,98 +23,10 @@
             color: white;
         }
 
-		#find_me {
-            margin: 0;
-            padding: 0;
-		}
-		#find_me iframe {
-			width: 90vw;
-			height: 90vh;
-			border: none;
-            margin: 0;
-            padding: 0;
-			margin-left : 5vw;
-		}
         
     </style>
 </head>
 <body>
-
-    <section id="deus-ex-medicina">
-
-        <div id="countdown" aria-live="polite">
-            <div id="countdown-text"></div>
-        </div>
-
-    </section>
-
-    <div class="swap-overlay" aria-hidden="true"></div>
-
-    <script>
-    (function(){
-        const overlay = document.querySelector('.swap-overlay');
-
-        function scheduleNext(){
-            // make flashes more frequent: shorter min/max delays
-            const min = 350; // ms (lower bound between flashes)
-            const max = 4200; // ms (upper bound between flashes)
-            const delay = Math.floor(min + Math.random() * (max - min));
-            setTimeout(doSwap, delay);
-        }
-
-        function doSwap(){
-            // show overlay (dxm_fin2bis) briefly to replace base background
-            const showFor = Math.floor(60 + Math.random() * 320); // visible time in ms (shorter)
-            const opacity = 0.85 - Math.random() * 0.2;
-
-            overlay.style.transition = 'opacity 180ms ease-in-out';
-            overlay.style.opacity = opacity;
-
-            setTimeout(()=>{ overlay.style.opacity = 0; }, showFor);
-
-            // schedule next random swap
-            scheduleNext();
-        }
-
-        // start quickly
-        setTimeout(scheduleNext, 200);
-    })();
-    </script>
-
-    
-    
-
-    <script>
-        (function(){
-            //countdown
-            const target = new Date(2027,0,1,0,0,0); 
-            const el = document.getElementById('countdown-text');
-            function pad(n){ return n.toString().padStart(2,'0'); }
-            function update(){
-                const now = new Date();
-                let diff = Math.max(0, target - now);
-                const days = Math.floor(diff / (1000*60*60*24));
-                diff -= days * (1000*60*60*24);
-                const hours = Math.floor(diff / (1000*60*60));
-                diff -= hours * (1000*60*60);
-                const minutes = Math.floor(diff / (1000*60));
-                diff -= minutes * (1000*60);
-                const seconds = Math.floor(diff / 1000);
-                if (target - now <= 0){
-                    el.innerHTML = '<a href="https://pequalnp.com/pnp/live">https://pequalnp.com/pnp/live</a>';
-                    clearInterval(timer);
-                    return;
-                }
-                el.innerHTML = ''+days + ' d ' + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds) + "";
-            }
-            update();
-            const timer = setInterval(update,1000);
-
-
-
-
-        })();
-    </script>
 
 
 
@@ -150,6 +42,7 @@
 
 
     <section id="code">
+        <img src="new_entity.jpg"/>
         <p>
 Écoutez, mortels, et ouvrez enfin les yeux sur l’architecture !
 Vous marchez chaque jour sur les braises d’un incendie sacré qui s’est allumé dans le secret des laboratoires…
