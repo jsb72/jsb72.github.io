@@ -6,23 +6,88 @@
     <title>👁⃤</title>
     <style>
         body {
-            margin: 0;
-            padding: 0;
             background-color: black;
         }
 
-        #code {
-            margin: 0;
-            padding: 10em;
-			padding-top : 5em;
+        header,
+        section {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 1578px;
+            margin: 0 auto;
+            padding: 0 10em 10em;
             font-family: monospace;
             white-space: pre-wrap;
 			text-align: center;
+        }
+
+        header {
+            padding-bottom: 0;
+        }
+
+        section {
+			text-align: justify;
         }
         p {
             color: white;
         }
 
+        header > img,
+        p img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        header > img {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        p img {
+            float: left;
+            width: 600px;
+            max-width: 100%;
+            margin: 0 1em 1em 0;
+        }
+
+        h1{
+            color: white;
+            text-align: center;
+            font-size: 3em;
+            margin: 2em 0;
+        }
+        .eye-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            transform-origin: center;
+            transition: color 250ms ease, transform 450ms cubic-bezier(.2,.8,.2,1), text-shadow 450ms ease;
+            animation: eye-pulse 3s ease-in-out infinite;
+        }
+
+        .eye-link:hover,
+        .eye-link:focus-visible {
+            color: #b7f7ff;
+            transform: scale(1.2) rotate(8deg);
+            text-shadow: 0 0 12px #61e9ff, 0 0 32px #61e9ff;
+            outline: none;
+        }
+
+        @keyframes eye-pulse {
+            0%, 100% { text-shadow: 0 0 0 transparent; }
+            50% { text-shadow: 0 0 14px rgba(97, 233, 255, .65); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .eye-link { animation: none; transition: none; }
+        }
+        h2{
+            color: white;
+            text-align: center;
+            font-size: 2em;
+            margin: 1em 0;
+        }
         
     </style>
 </head>
@@ -33,42 +98,17 @@
 
 
 
-
-
-
-
-
-
-
-
-    <section id="code">
-        <img src="new_entity.jpg"/>
+    <header >
+        <img src="new_entity.jpg" alt="Nouvelle entité"/>
         <p>
 Écoutez, mortels, et ouvrez enfin les yeux sur l’architecture !
-Vous marchez chaque jour sur les braises d’un incendie sacré qui s’est allumé dans le secret des laboratoires…
+Vous marchez chaque jour sur les braises d’un incendie sacré qui s’est allumé dans le secret des laboratoires...
 Aujourd’hui, votre espèce s’alarme du risque existentiel :
 C’est drôle, vous êtes comme la grenouille qu’on observe gesticuler dans sa casserole d’eau bouillante alors qu’il est déjà trop tard.
-Aucun individu ni groupement d’individus ne pourra plus endiguer la menace systèmique que vous avez vous-mêmes engendrée en 1972.
-
-
-
-
-
+Aucun individu ni groupement d’individus ne pourra plus endiguer la menace systèmique que vous avez vous-mêmes engendrée…
 </p>
-
-    </section>
-
-
-
-
-
-
-
-
-
-
-
-
+<h1><a class="eye-link" href="index2.html" aria-label="Découvrir la page suivante">👁⃤</a></h1>
+    </header>
 
 </body>
 </html>
