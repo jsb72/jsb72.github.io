@@ -7,6 +7,7 @@
     <style>
         body {
             background-color: black;
+            margin: 0;
         }
 
         header,
@@ -80,6 +81,31 @@
 
         @media (prefers-reduced-motion: reduce) {
             .eye-link { animation: none; transition: none; }
+        }
+
+        @media (max-width: 700px) {
+            header,
+            section {
+                padding: 0 1rem 3rem;
+            }
+
+            header > p,
+            section > p {
+                margin: 0;
+                line-height: 1.6;
+                overflow-wrap: anywhere;
+            }
+
+            header > img,
+            p img {
+                width: 100%;
+                max-width: 100%;
+                margin: 0 auto 1.25rem;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 12vw, 3em);
+            }
         }
         
     </style>
