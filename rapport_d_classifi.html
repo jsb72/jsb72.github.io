@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP SECRET // PROJET MK-ULTRA — SOUS-PROJET 149</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement des polices d'époque : Courier Prime (machine à écrire) et Caveat (annotations manuscrites) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Styles personnalisés pour l'esthétique document d'archives CIA années 70 */
+        :root {
+            --paper-bg: #f3eedc;
+            --paper-shadow: #dcd3b8;
+            --ink-color: #1c1b18;
+            --stamp-red: #9e1b1b;
+            --pen-blue: #1a3a6c;
+        }
+
+        body {
+            background-color: #1e1d1b;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2c2a27 0%, #141312 100%);
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            color: var(--ink-color);
+            overflow-x: hidden;
+        }
+
+        /* Texture de papier vieilli avec bruit subtil et bords légèrement brûlés */
+        .aged-paper {
+            background-color: var(--paper-bg);
+            background-image: 
+                linear-gradient(90deg, rgba(168, 152, 118, 0.08) 1px, transparent 1px),
+                linear-gradient(rgba(168, 152, 118, 0.08) 1px, transparent 1px),
+                radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, rgba(189, 174, 140, 0.35) 100%);
+            background-size: 20px 20px, 20px 20px, 100% 100%;
+            box-shadow: 
+                0 1px 1px rgba(0,0,0,0.25), 
+                0 10px 30px rgba(0,0,0,0.6),
+                inset 0 0 60px rgba(139, 119, 82, 0.25);
+            position: relative;
+        }
+
+        /* Effet de trombone métallique en haut à gauche */
+        .paperclip {
+            position: absolute;
+            top: -12px;
+            left: 38px;
+            width: 24px;
+            height: 65px;
+            border: 3px solid #7a7a7a;
+            border-radius: 12px;
+            box-shadow: 2px 3px 4px rgba(0,0,0,0.4);
+            z-index: 20;
+            pointer-events: none;
+        }
+        .paperclip::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 3px;
+            width: 12px;
+            height: 45px;
+            border: 2.5px solid #999;
+            border-radius: 8px;
+        }
+
+        /* Tampons encreurs officiels */
+        .stamp {
+            font-family: 'Special Elite', 'Courier Prime', monospace;
+            color: var(--stamp-red);
+            border: 3px double var(--stamp-red);
+            padding: 4px 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: bold;
+            display: inline-block;
+            opacity: 0.85;
+            mix-blend-mode: multiply;
+            user-select: none;
+            box-shadow: inset 0 0 4px rgba(158, 27, 27, 0.3);
+        }
+
+        .stamp-rotate-left {
+            transform: rotate(-4deg);
+        }
+
+        .stamp-rotate-right {
+            transform: rotate(3deg);
+        }
+
+        /* Barres de censure interactives (Redaction bars) */
+        .redacted {
+            background-color: #141414;
+            color: #141414;
+            padding: 0 4px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            user-select: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .redacted:hover, .redacted.revealed {
+            background-color: rgba(20, 20, 20, 0.12);
+            color: #8b0000;
+            font-weight: bold;
+            text-decoration: underline dotted #8b0000;
+        }
+
+        /* Annotations manuscrites à l'encre bleue */
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            color: var(--pen-blue);
+            font-size: 1.35rem;
+            line-height: 1.1;
+            opacity: 0.88;
+            mix-blend-mode: multiply;
+        }
+
+        /* Effet de frappe machine à écrire irrégulière */
+        .typewriter-header {
+            letter-spacing: 0.04em;
+            text-shadow: 0.4px 0.4px 0px rgba(0,0,0,0.25);
+        }
+
+        /* Ligne de séparation machine à écrire */
+        .typewriter-divider {
+            border: none;
+            border-top: 1px dashed rgba(28, 27, 24, 0.45);
+            margin: 1.5rem 0;
+        }
+
+        /* Cadre photo / pièce à conviction Polaroid / Oscilloscope */
+        .exhibit-box {
+            background-color: #e8e1cc;
+            border: 1px solid #b5ab91;
+            box-shadow: 2px 3px 8px rgba(0,0,0,0.18);
+        }
+
+        /* Style impression */
+        @media print {
+            body { background: none; }
+            .aged-paper { box-shadow: none; margin: 0; width: 100%; }
+            .no-print { display: none !important; }
+            .redacted { background-color: #000 !important; color: #000 !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body class="py-6 px-3 sm:px-6 md:py-12 flex flex-col items-center min-h-screen">
+
+    <!-- Barre d'outils d'archive (discrète en haut) -->
+    <div class="no-print w-full max-w-4xl mb-4 flex flex-wrap items-center justify-between gap-3 bg-stone-900/90 text-stone-300 px-4 py-2.5 rounded border border-stone-700 text-xs sm:text-sm shadow-lg">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+            <span class="tracking-wider uppercase font-bold text-stone-100">Archives Déclassifiées CIA // FOIA-73-MK149</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleRedactionsBtn" class="px-3 py-1.5 bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-600 rounded transition cursor-pointer">
+                Révéler toutes les censures
+            </button>
+            <button onclick="window.print()" class="px-3 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 rounded transition cursor-pointer">
+                Imprimer le dossier
+            </button>
+        </div>
+    </div>
+
+    <!-- Conteneur principal du document papier -->
+    <main class="aged-paper w-full max-w-4xl p-6 sm:p-10 md:p-14 rounded-sm text-sm sm:text-base leading-relaxed">
+        
+        <!-- Trombone décoratif -->
+        <div class="paperclip hidden sm:block"></div>
+
+        <!-- En-tête supérieur avec tampons et cotes d'archives -->
+        <header class="border-b-2 border-stone-800 pb-6 mb-6 relative">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
+                <div>
+                    <div class="stamp stamp-rotate-left text-base sm:text-lg">
+                        TOP SECRET // YEUX UNIQUEMENT
+                    </div>
+                    <p class="text-xs text-stone-600 mt-2 tracking-widest uppercase">
+                        CENTRAL INTELLIGENCE AGENCY — TECHNICAL SERVICES DIVISION (TSD)
+                    </p>
+                </div>
+                <div class="text-left sm:text-right text-xs font-bold tracking-wider text-stone-700 border border-stone-500 p-2 bg-stone-200/40">
+                    <div>DOSSIER N° : <span class="underline">MK-ULTRA / SP-149</span></div>
+                    <div>COPIE N° : 01 SUR 02</div>
+                    <div>DÉCLASSIFIÉ LE : <span class="redacted" title="Cliquer pour révéler">19 OCT 1998</span></div>
+                </div>
+            </div>
+
+            <!-- Métadonnées du rapport -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-2 gap-x-6 text-xs sm:text-sm bg-stone-800/5 p-4 border border-stone-400/60">
+                <div><strong class="uppercase">CLASSIFICATION :</strong> CONFIDENTIEL // YEUX UNIQUEMENT</div>
+                <div><strong class="uppercase">PROJET :</strong> MK-ULTRA (SOUS-PROJET 149)</div>
+                <div><strong class="uppercase">DATE :</strong> 14 novembre 1973</div>
+                <div><strong class="uppercase">STATUT :</strong> <span class="text-red-900 font-bold">ALERTE CRITIQUE / CONFINEMENT</span></div>
+                <div class="md:col-span-2"><strong class="uppercase">OBJET :</strong> Évaluation comportementale et cognitive — Sujet « Patient 0 »</div>
+                <div class="md:col-span-2"><strong class="uppercase">LIEU :</strong> Institut d'Études Systémiques Appliquées (Couverture civile — <span class="redacted" title="Cliquer pour révéler">Annexe Est, Secteur B-4</span>)</div>
+                <div class="md:col-span-2"><strong class="uppercase">AGENT TRAITANT :</strong> Dr. H. Vance, Division des Sciences du Comportement</div>
+            </div>
+
+            <!-- Annotation manuscrite dans la marge haute -->
+            <div class="handwritten mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-4 transform -rotate-2 bg-amber-100/40 px-2 rounded">
+                * Transmis en urgence au Directeur adjoint — H.V.
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <section class="mb-7 relative">
+            <h2 class="typewriter-header font-bold text-base sm:text-lg uppercase underline decoration-stone-700 mb-3">
+                1. RÉSUMÉ OPÉRATIONNEL
+            </h2>
+            <p class="mb-3 text-justify">
+                Le sujet désigné sous le nom de code <strong>« Patient 0 »</strong> (<span class="redacted" title="Cliquer pour révéler">Dr. Julian Mercer, 38 ans</span>, docteur en mathématiques appliquées et physique théorique, recruté sous contrat universitaire standard) fait l'objet d'une administration quotidienne et clandestine de bromhydrate de dextrométhorphane (DXM) depuis quatre-vingt-douze (92) jours. Le composé est dissous chaque matin à 07h45 dans le distributeur de café privé de son laboratoire.
+            </p>
+            <p class="text-justify">
+                L'objectif initial du sous-projet consistait à observer l'impact d'un dissociatif léger sur la rigueur logique d'un esprit hautement analytique, sans provoquer de délire psychotique manifeste susceptible d'interrompre son travail. Jusqu'à hier, le sujet maintenait une routine rigide, se rendant quotidiennement à son poste pour étudier les systèmes dynamiques non linéaires et <strong>l'émergence de la complexité</strong>.
+            </p>
+        </section>
+
+        <hr class="typewriter-divider">
+
+        <!-- SECTION 2 + PIÈCE À CONVICTION (JEU DE LA VIE) -->
+        <section class="mb-7">
+            <h2 class="typewriter-header font-bold text-base sm:text-lg uppercase underline decoration-stone-700 mb-3">
+                2. PROTOCOLE EXPÉRIMENTAL ET ENVIRONNEMENT DE TRAVAIL
+            </h2>
+            <p class="mb-4 text-justify">
+                Le sujet concentre la majorité de ses heures de veille sur l'automate cellulaire bidimensionnel connu sous le nom de <strong>« Jeu de la Vie »</strong>, conçu par le mathématicien britannique John Horton Conway en 1970.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Texte des observations -->
+                <div class="lg:col-span-7 space-y-3 text-justify">
+                    <div class="pl-3 border-l-2 border-stone-600">
+                        <p class="mb-2">
+                            <strong>• Comportement sous dose standard (150 mg/jour) :</strong> Le sujet manifeste une légère rigidité motrice et une fixation visuelle prolongée sur les moniteurs à tube cathodique de son terminal. Il consacre jusqu'à onze heures d'affilée à observer comment des règles locales élémentaires génèrent des structures auto-organisées (« planeurs », « oscillateurs », « canons »). Ses notes de laboratoire montrent une obsession croissante pour le seuil critique séparant le chaos absolu de l'ordre figé.
+                        </p>
+                        <p>
+                            <strong>• Inconscience de l'intoxication :</strong> Le sujet attribue ses épisodes de déréalisation, sa distorsion temporelle et ses acouphènes légers à un surmenage intellectuel et à la fatigue oculaire induite par les écrans phosphorescents.
+                        </p>
+                    </div>
+
+                    <!-- Note manuscrite en encart -->
+                    <div class="handwritten transform rotate-1 pt-1 pl-2">
+                        Note : Il ne dort presque plus. Il parle aux écrans comme s'ils lui répondaient.
+                    </div>
+                </div>
+
+                <!-- Pièce à conviction interactive : Automate cellulaire de Conway -->
+                <div class="lg:col-span-5 exhibit-box p-3 rounded-sm transform rotate-1">
+                    <div class="flex justify-between items-center border-b border-stone-400 pb-1.5 mb-2 text-xs">
+                        <span class="font-bold uppercase tracking-tight text-stone-800">PIÈCE À CONVICTION #149-A</span>
+                        <span class="text-red-900 font-bold">[TERMINAL CRT]</span>
+                    </div>
+                    
+                    <!-- Canvas de simulation -->
+                    <div class="relative bg-[#0c140c] border-2 border-stone-700 rounded-sm overflow-hidden shadow-inner">
+                        <canvas id="lifeCanvas" class="w-full h-44 block cursor-crosshair" title="Cliquer pour injecter des cellules"></canvas>
+                        <!-- Effet lignes de balayage CRT -->
+                        <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.35)_50%)] bg-[length:100%_4px]"></div>
+                    </div>
+
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] text-stone-700">
+                        <span>GEN: <strong id="genCounter">0000</strong></span>
+                        <div class="flex gap-1">
+                            <button id="injectGliderBtn" class="px-2 py-0.5 bg-stone-300 hover:bg-stone-400 border border-stone-500 rounded text-stone-900 font-bold cursor-pointer">
+                                + Planeur
+                            </button>
+                            <button id="resetLifeBtn" class="px-2 py-0.5 bg-stone-300 hover:bg-stone-400 border border-stone-500 rounded text-stone-900 cursor-pointer">
+                                Réinit.
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-[11px] italic text-stone-600 mt-1.5 leading-tight">
+                        Reconstitution du motif observé sur le moniteur du Patient 0 à 10h42. (Cliquez sur la grille pour perturber le système).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="typewriter-divider">
+
+        <!-- SECTION 3 -->
+        <section class="mb-7 relative">
+            <h2 class="typewriter-header font-bold text-base sm:text-lg uppercase underline decoration-stone-700 mb-3">
+                3. INCIDENT DU 13 NOVEMBRE 1973 (AUGMENTATION DE DOSE)
+            </h2>
+            <p class="mb-3 text-justify">
+                Sur directive de la section technique de Langley (<span class="redacted" title="Cliquer pour révéler">Mémorandum TSD-884</span>), la dose administrée le 13 novembre à 07h50 a été portée à <strong>600 mg</strong> (seuil de dissociation profonde / plateau III) afin de tester le point de rupture cognitive du sujet en environnement contrôlé.
+            </p>
+
+            <ul class="space-y-3 pl-3 border-l-2 border-red-900/60 text-justify">
+                <li>
+                    <strong>• 08h30 – 10h15 :</strong> Le sujet entre en phase d'ataxie marquée. Il cesse de taper sur son clavier et demeure immobile devant la grille lumineuse d'une simulation du Jeu de la Vie tournant à haute fréquence. Le microphone dissimulé dans le plafonnier capte une baisse drastique de son rythme respiratoire.
+                </li>
+                <li>
+                    <strong>• 10h42 (Point de bascule) :</strong> Alors que l'écran affiche une configuration instable en voie d'extinction, le sujet est pris d'un spasme violent, renverse sa chaise et se met à rire de manière incontrôlée pendant quatre minutes. Il ne présente aucun signe de panique ni de confusion hallucinatoire classique ; au contraire, son regard affiche une lucidité clinique glaçante.
+                </li>
+                <li>
+                    <strong>• 11h05 :</strong> Le sujet s'empare de craies et entreprend de couvrir l'intégralité des quatre tableaux noirs de la salle, puis les murs de plâtre, d'équations topologiques et de schémas cellulaires à une vitesse d'exécution anormale. Il murmure de façon répétée : <em class="bg-stone-800/10 px-1 font-bold">« Ce n'est pas une simulation. C'est l'architecture même. »</em>
+                </li>
+            </ul>
+        </section>
+
+        <hr class="typewriter-divider">
+
+        <!-- SECTION 4 -->
+        <section class="mb-7">
+            <h2 class="typewriter-header font-bold text-base sm:text-lg uppercase underline decoration-stone-700 mb-3">
+                4. ANALYSE DE L'ÉTAT « EURÊKA »
+            </h2>
+            <p class="mb-3 text-justify">
+                Lorsque l'équipe de surveillance est intervenue sous prétexte d'une vérification de maintenance à 13h00, le sujet n'a manifesté aucune hostilité. Il a accueilli les agents avec une sérénité absolue, affirmant avoir résolu le problème fondamental de l'émergence.
+            </p>
+            <p class="mb-3 text-justify">
+                Selon ses déclarations enregistrées, la dissociation induite par le DXM a aboli la frontière perceptive entre l'observateur et le système observé. Le sujet prétend avoir « vu » le code source sous-jacent de la réalité physique. D'après son exposé :
+            </p>
+
+            <ol class="list-decimal list-inside space-y-2 mb-4 pl-2 sm:pl-4 bg-stone-900/5 p-4 border border-stone-400/50 text-justify">
+                <li>
+                    L'univers ne fonctionne pas selon des lois continues, mais comme un automate cellulaire discret à l'échelle de Planck.
+                </li>
+                <li>
+                    La conscience humaine, la matière et le temps ne sont que des motifs émergents — l'équivalent macroscopique des « planeurs » de Conway — résultant de trois ou quatre règles binaires d'une simplicité triviale.
+                </li>
+                <li>
+                    Le sujet affirme être désormais capable de prédire l'état futur de n'importe quel système complexe (météorologique, biologique ou géopolitique) simplement en identifiant sa « grille initiale ».
+                </li>
+            </ol>
+
+            <div class="p-3.5 border-2 border-stone-800 bg-amber-900/5 text-justify">
+                <p>
+                    Pour prouver ses dires, le sujet a écrit sur une feuille volante la séquence exacte des trois prochains appels téléphoniques que le standard de l'annexe allait recevoir, incluant l'heure à la seconde près et le motif de chaque appel (<span class="redacted" title="Cliquer pour révéler">appel de Washington à 13h14:08, alerte chaudière sous-sol à 13h21:44, erreur de numéro extérieur à 13h28:59</span>). <strong>Les trois prédictions se sont réalisées entre 13h14 et 13h29 avec une exactitude de 100 %.</strong>
+                </p>
+            </div>
+            <div class="handwritten text-right mt-1 pr-2 transform -rotate-1">
+                Vérifié personnellement sur les bandes magnétiques du standard. Impossible. — H.V.
+            </div>
+        </section>
+
+        <hr class="typewriter-divider">
+
+        <!-- SECTION 5 -->
+        <section class="mb-8">
+            <h2 class="typewriter-header font-bold text-base sm:text-lg uppercase underline decoration-stone-700 mb-3">
+                5. RECOMMANDATIONS DE SÉCURITÉ
+            </h2>
+            <p class="mb-3 text-justify">
+                Le Patient 0 n'est plus utilisable comme cobaye passif. L'augmentation de la dose n'a pas brisé son esprit ; elle a agi comme un catalyseur, supprimant les filtres cognitifs qui l'empêchaient de percevoir la structure déterministe de son environnement. Il sait désormais qu'il est observé, bien qu'il considère nos agents non pas comme des geôliers, mais comme des <em>« configurations prévisibles dans la matrice »</em>.
+            </p>
+
+            <ul class="space-y-2.5 pl-3 border-l-2 border-stone-700 text-justify">
+                <li>
+                    <strong>• Action immédiate :</strong> Suspension totale de l'administration de DXM. Mise en quarantaine de l'Annexe Est sous prétexte d'une fuite chimique.
+                </li>
+                <li>
+                    <strong>• Confinement :</strong> Transfert du sujet vers le site sécurisé de <span class="redacted" title="Cliquer pour révéler">Camp Peary ("La Ferme")</span> avant 04h00 demain. Confiscation et incinération des tableaux noirs après photographie intégrale par l'unité cryptographique.
+                </li>
+                <li>
+                    <strong>• Note finale :</strong> Le Dr. Vance demande à être relevé de ce dossier. L'examen des photographies des équations murales provoque chez l'équipe d'analyse des migraines sévères et une sensation persistante de déjà-vu.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Pied de page avec signature et tampon final -->
+        <footer class="border-t-2 border-stone-800 pt-6 mt-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="text-xs text-stone-700 space-y-1 text-center sm:text-left">
+                <p>AUTHENTICATION : <span class="font-bold">TSD-MK149-731114</span></p>
+                <p>DISTRIBUTION : DIRECTEUR ADJOINT DES OPÉRATIONS (DDO)</p>
+                <div class="handwritten text-xl pt-2 text-blue-950">
+                    Signé : Dr. Henry Vance
+                </div>
+            </div>
+
+            <div class="stamp stamp-rotate-right text-sm sm:text-base text-center">
+                FIN DU DOCUMENT // DÉTRUIRE APRÈS LECTURE
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Légende discrète en bas de page -->
+    <p class="no-print text-stone-500 text-xs mt-4 text-center max-w-xl">
+        Astuce : Cliquez ou survolez les barres noires censurées pour déclassifier les informations masquées.
+    </p>
+
+    <script>
+        /**
+         * Gestion de l'interactivité des barres de censure (Redactions)
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const redactions = document.querySelectorAll('.redacted');
+            const toggleBtn = document.getElementById('toggleRedactionsBtn');
+            let allRevealed = false;
+
+            // Basculer chaque barre individuellement au clic
+            redactions.forEach(el => {
+                el.addEventListener('click', () => {
+                    el.classList.toggle('revealed');
+                });
+            });
+
+            // Bouton global pour tout révéler / masquer
+            toggleBtn.addEventListener('click', () => {
+                allRevealed = !allRevealed;
+                redactions.forEach(el => {
+                    if (allRevealed) {
+                        el.classList.add('revealed');
+                    } else {
+                        el.classList.remove('revealed');
+                    }
+                });
+                toggleBtn.textContent = allRevealed 
+                    ? 'Masquer les censures' 
+                    : 'Révéler toutes les censures';
+            });
+
+            /**
+             * Simulation interactive du Jeu de la Vie de Conway (1970)
+             * Représente l'écran cathodique observé par le Patient 0
+             */
+            const canvas = document.getElementById('lifeCanvas');
+            const ctx = canvas.getContext('2d');
+            const genCounter = document.getElementById('genCounter');
+            const injectGliderBtn = document.getElementById('injectGliderBtn');
+            const resetLifeBtn = document.getElementById('resetLifeBtn');
+
+            const cellSize = 6;
+            let cols = 0;
+            let rows = 0;
+            let grid = [];
+            let generation = 0;
+            let lastTime = 0;
+            const fpsInterval = 110; // Vitesse de simulation (ms)
+
+            // Initialise la taille du canvas de façon responsive
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                cols = Math.floor(canvas.width / cellSize);
+                rows = Math.floor(canvas.height / cellSize);
+                initGrid();
+            }
+
+            // Crée une grille initiale avec quelques motifs célèbres (planeurs, oscillateurs) + bruit
+            function initGrid() {
+                generation = 0;
+                grid = Array.from({ length: rows }, () => 
+                    Array.from({ length: cols }, () => (Math.random() < 0.22 ? 1 : 0))
+                );
+                spawnGlider(4, 4);
+                updateCounter();
+            }
+
+            // Injecte un "Planeur" (Glider) de Conway à une position donnée
+            function spawnGlider(r, c) {
+                const pattern = [
+                    [0, 1, 0],
+                    [0, 0, 1],
+                    [1, 1, 1]
+                ];
+                for (let i = 0; i < 3; i++) {
+                    for (let j = 0; j < 3; j++) {
+                        const row = (r + i + rows) % rows;
+                        const col = (c + j + cols) % cols;
+                        grid[row][col] = pattern[i][j];
+                    }
+                }
+            }
+
+            // Calcule la génération suivante selon les règles de Conway (1970)
+            function nextGeneration() {
+                const next = grid.map(arr => [...arr]);
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        let neighbors = 0;
+                        for (let i = -1; i <= 1; i++) {
+                            for (let j = -1; j <= 1; j++) {
+                                if (i === 0 && j === 0) continue;
+                                const nr = (r + i + rows) % rows;
+                                const nc = (c + j + cols) % cols;
+                                neighbors += grid[nr][nc];
+                            }
+                        }
+
+                        const cell = grid[r][c];
+                        if (cell === 1 && (neighbors < 2 || neighbors > 3)) {
+                            next[r][c] = 0; // Sous-population ou surpopulation
+                        } else if (cell === 0 && neighbors === 3) {
+                            next[r][c] = 1; // Naissance
+                        }
+                    }
+                }
+
+                grid = next;
+                generation++;
+                updateCounter();
+            }
+
+            function updateCounter() {
+                genCounter.textContent = String(generation).padStart(4, '0');
+            }
+
+            // Rendu graphique style moniteur phosphore vert des années 70
+            function drawGrid() {
+                // Traînée phosphorescente légère
+                ctx.fillStyle = 'rgba(10, 20, 10, 0.78)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (grid[r][c] === 1) {
+                            ctx.fillStyle = '#4ade80';
+                            ctx.shadowColor = '#22c55e';
+                            ctx.shadowBlur = 4;
+                            ctx.fillRect(c * cellSize + 0.5, r * cellSize + 0.5, cellSize - 1, cellSize - 1);
+                        }
+                    }
+                }
+                ctx.shadowBlur = 0;
+            }
+
+            // Boucle d'animation
+            function animate(timestamp) {
+                requestAnimationFrame(animate);
+                if (timestamp - lastTime > fpsInterval) {
+                    lastTime = timestamp;
+                    nextGeneration();
+                    drawGrid();
+                }
+            }
+
+            // Interaction au clic sur le moniteur pour ajouter des cellules
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const c = Math.floor(x / cellSize);
+                const r = Math.floor(y / cellSize);
+                spawnGlider(r - 1, c - 1);
+                drawGrid();
+            });
+
+            injectGliderBtn.addEventListener('click', () => {
+                const r = Math.floor(Math.random() * (rows - 4));
+                const c = Math.floor(Math.random() * (cols - 4));
+                spawnGlider(r, c);
+                drawGrid();
+            });
+
+            resetLifeBtn.addEventListener('click', () => {
+                initGrid();
+                drawGrid();
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            drawGrid();
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+</html>
