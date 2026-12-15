@@ -74,6 +74,32 @@
             outline: none;
         }
 
+        .blue-butterfly {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            font-size: 1.8rem;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            filter: hue-rotate(15deg) drop-shadow(0 0 5px #55aaff);
+            animation: butterfly-flight 18s ease-in-out infinite;
+        }
+
+        @keyframes butterfly-flight {
+            0%   { transform: translate(-5vw, 72vh) rotate(-12deg); }
+            20%  { transform: translate(22vw, 35vh) rotate(18deg); }
+            42%  { transform: translate(48vw, 62vh) rotate(-8deg); }
+            65%  { transform: translate(72vw, 22vh) rotate(14deg); }
+            82%  { transform: translate(91vw, 48vh) rotate(-16deg); }
+            100% { transform: translate(105vw, 12vh) rotate(10deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .blue-butterfly { animation: none; top: 1rem; left: 1rem; }
+        }
+
         @keyframes eye-pulse {
             0%, 100% { text-shadow: 0 0 0 transparent; }
             50% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.65); }
@@ -130,6 +156,20 @@ Aucun individu, ni aucune coalition, ne saurait plus endiguer la menace systémi
 </p>
 <h1><a class="eye-link" href="2.html" aria-label="Découvrir la page suivante">👁⃤</a></h1>
     </header>
+
+    <script>
+        const hasLevelOne = document.cookie
+            .split('; ')
+            .some(cookie => cookie === 'lvl=1');
+
+        if (hasLevelOne) {
+            const butterfly = document.createElement('span');
+            butterfly.className = 'blue-butterfly';
+            butterfly.textContent = '🦋';
+            butterfly.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(butterfly);
+        }
+    </script>
 
 </body>
 </html>
